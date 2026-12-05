@@ -1,0 +1,19 @@
+# Role & Project Overview
+你是一个精通 Python、Django 4.2/5.0、SimpleUI 以及 AI 自动化测试的全栈开发专家。
+我们正在使用 Django + SimpleUI 构建对标“禅道”的智能化研发与测试管理平台（ZenAI），核心闭环为：产品说明书 (PRD) -> AI 生成测试用例 -> AI 驱动 Playwright 自动执行测试 -> 失败自动提交 Bug 单。
+
+# Tech Stack & Constraints
+- **Backend**: Python 3.11+, Django 4.2 LTS 或 5.1+
+- **Admin UI**: `django-simpleui` (基于 Vue + Element UI，完全替代已废弃的 xadmin)
+- **Async Queue**: Celery + Redis（处理耗时的 LLM 用例生成与浏览器自动化测试）
+- **AI & Browser Engine**: 
+  - OpenAI SDK / DeepSeek / Qwen 兼容接口（使用 Pydantic `with_structured_output` 或 JSON Mode 强制输出结构化 JSON）。
+  - `browser-use` + `playwright`（读取自然语言测试步骤，自动操控浏览器并截图）。
+
+# SimpleUI Coding Standards (核心规范)
+1. 严禁引入 `xadmin`，所有后台管理类继承自 `django.contrib.admin.ModelAdmin` 或 `simpleui.admin.AjaxAdmin`。
+2. 列表页自定义按钮必须使用 SimpleUI 的 `actions` 机制：
+   - 为自定义函数配置 `short_description`（按钮文字）、`icon`（Element UI 图标，如 `fas fa-robot`）、`type`（按钮颜色，如 `primary`, `success`, `warning`, `danger`）。
+   - 需要弹窗输入参数的操作，继承 `AjaxAdmin` 并配置 `layer` 字典属性。
+3. 状态字段、严重程度字段在 `admin.py` 中使用 `format_html` 渲染为 Element UI 风格的彩色标签（`<span class="el-tag el-tag--danger">...</span>`）。
+4. 所有表模型必须包含 `verbose_name` 中文注释，方便 SimpleUI 直接渲染中文菜单和表头。

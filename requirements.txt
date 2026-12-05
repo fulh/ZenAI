@@ -1,0 +1,9 @@
+Django>=5.1,<6
+django-simpleui>=2026.1.13
+Pillow>=10
+openai>=1.40
+pydantic>=2.6
+playwright>=1.49
+browser-use>=0.13
+celery>=5.4
+redis>=5.0
